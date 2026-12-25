@@ -520,7 +520,10 @@ function injectStageCSS() {
   .sw-copy__body{margin-top:18px;font-size:clamp(1rem,1.25vw,1.14rem);line-height:1.55;color:color-mix(in srgb,var(--sw-ink) 78%,var(--sw-ink-soft));max-width:40ch;}
   .sw-copy__tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;}
   .sw-copy__tags li{font-size:.82rem;font-weight:600;color:color-mix(in srgb,var(--sw-accent) 70%,#000);padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--sw-accent) 14%,#fff);border:1px solid color-mix(in srgb,var(--sw-accent) 30%,transparent);}
-  .sw-copy__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;pointer-events:auto;}
+  .sw-copy__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;pointer-events:auto;transition:visibility .5s;}
+  /* opacity:0 no basta: los botones de un panel inactivo seguirían recibiendo
+     clics y foco. Solo se ocultan ellos; el texto queda para lectores de pantalla. */
+  .sw-copy:not(.is-on) .sw-copy__cta{visibility:hidden;}
   .sw-btn{text-decoration:none;font-weight:600;font-size:.95rem;padding:13px 24px;border-radius:999px;transition:transform .2s;}
   .sw-btn--primary{color:#fff;background:var(--sw-ink);} .sw-btn--primary:hover{transform:translateY(-2px);}
   .sw-btn--ghost{color:var(--sw-ink);border:1.5px solid color-mix(in srgb,var(--sw-ink) 25%,transparent);} .sw-btn--ghost:hover{transform:translateY(-2px);}
@@ -567,7 +570,7 @@ function injectStageCSS() {
   @media (prefers-reduced-motion:reduce){
     html[data-scroll-world]{scroll-snap-type:none;}
     .sw-hint i::after{animation:none;} .sw-pt{display:none;}
-    .sw-scene,.sw-copy{transition:none;}
+    .sw-scene,.sw-copy,.sw-copy__cta{transition:none;}
   }
   `;
   const style = document.createElement('style'); style.id = 'sw-css';
