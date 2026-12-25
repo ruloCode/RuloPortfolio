@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { localizeHref } from "@/i18n/routing";
 import { buildWorldConfig, PRELOAD } from "@/lib/scroll-world/sections";
 import { StageWorld } from "./StageWorld";
+import { StationsText } from "./StationsText";
 
 // El primer clip se precarga eligiendo el mismo códec y viewport que elegirá
 // el motor (misma detección con canPlayType). Un <link rel=preload> estático
@@ -33,6 +34,7 @@ export async function ScrollWorld({ locale }: { locale: string }) {
       <link rel="preload" as="image" href={PRELOAD.stillDesktop} media="(min-width:861px)" />
       <script dangerouslySetInnerHTML={{ __html: PRELOAD_CLIP_SCRIPT }} />
       <div id="top" />
+      <StationsText stations={config.sections} />
       <StageWorld config={config} />
     </>
   );
