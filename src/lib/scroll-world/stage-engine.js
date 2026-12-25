@@ -165,7 +165,7 @@ export function mountStageWorld(container, config) {
         (s.cta.note ? `<p class="sw-copy__note">${esc(s.cta.note)}</p>` : '') : '');
     copylayer.appendChild(c); copies.push(c);
 
-    const dot = el('button', 'sw-route__dot'); dot.style.setProperty('--sw-accent', s.accent || '');
+    const dot = el('button', 'sw-route__dot'); dot.type = 'button'; if (s.label) dot.setAttribute('aria-label', s.label); dot.style.setProperty('--sw-accent', s.accent || '');
     dot.innerHTML = `<span class="sw-route__label">${esc(s.label || '')}</span><i></i>`;
     dot.addEventListener('click', () => jumpTo(i)); route.appendChild(dot); dots.push(dot);
 
